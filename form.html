@@ -1,0 +1,30 @@
+    <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post Form</title>
+  <link rel="stylesheet" href="form.css">
+</head>
+<body>
+  <form id="postForm">
+    <input id="title" placeholder="you have to enter your name" required>
+    <input id="body" placeholder="you have to enter your surname" required>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    postForm.onsubmit = async e => {
+      e.preventDefault();
+      const t = title.value.trim(),
+            b = body.value.trim();
+      if (!t || !b) return;
+      await fetch('http://localhost:3001/post', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: t, body: b })
+      });
+      postForm.reset();
+    };
+  </script>
+</body>
+</html>
